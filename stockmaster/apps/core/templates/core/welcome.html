@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Головна | StockMaster{% endblock title %}
+
+{% block main %}
+<section class="hero-card hero-grid">
+    <div>
+        <p class="eyebrow">Складська система</p>
+        <h1>Керування вантажним складом</h1>
+        <p class="lead">Облік складів, товарів, клієнтів, замовлень і відвантажень в одному проєкті.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{% url 'about_project' %}">Про проєкт</a>
+            <a class="btn btn-secondary" href="{% url 'warehouse' %}">Склади</a>
+        </div>
+    </div>
+    <div class="stats-card">
+        <div class="stat"><span>Моделей</span><strong>7</strong></div>
+        <div class="stat"><span>Доступ</span><strong>Демо + адмін</strong></div>
+        <div class="stat"><span>База</span><strong>SQLite / PostgreSQL</strong></div>
+    </div>
+</section>
+
+<section class="feature-grid">
+    <article class="feature-card">
+        <h2>Склад</h2>
+        <p>Склади та зони зберігання з прив’язкою до локацій.</p>
+    </article>
+    <article class="feature-card">
+        <h2>Асортимент</h2>
+        <p>Категорії, товари, SKU та ціни.</p>
+    </article>
+    <article class="feature-card">
+        <h2>Логістика</h2>
+        <p>Замовлення, позиції й відвантаження з трек-номерами.</p>
+    </article>
+</section>
+{% endblock main %}

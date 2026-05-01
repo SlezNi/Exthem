@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} | StockMaster{% endblock title %}
+
+{% block main %}
+<section class="page-grid">
+    <article class="card form-card">
+        <p class="eyebrow">{{ subtitle }}</p>
+        <h1>{{ title }}</h1>
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+            <button class="btn btn-primary" type="submit">Зберегти</button>
+        </form>
+    </article>
+
+    <article class="card table-card">
+        <h2>Записи</h2>
+        {% if rows %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            {% for header in table_headers %}
+                                <th>{{ header }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                            <tr>
+                                {% for value in row %}
+                                    <td>{{ value }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="empty-state">Поки що немає записів.</p>
+        {% endif %}
+    </article>
+</section>
+{% endblock main %}

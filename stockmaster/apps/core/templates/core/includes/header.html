@@ -1,0 +1,30 @@
+<header class="site-header">
+    <div class="brand">
+        <div class="brand-mark">SM</div>
+        <div>
+            <div class="brand-title">StockMaster</div>
+            <div class="brand-subtitle">Склад і логістика</div>
+        </div>
+    </div>
+    <nav class="top-nav">
+        <a href="{% url 'welcome' %}">Welcome</a>
+        <a href="{% url 'about_project' %}">Про проєкт</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'warehouse' %}">Склади</a>
+            <a href="{% url 'storage_zone' %}">Зони</a>
+            <a href="{% url 'client' %}">Клієнти</a>
+            <a href="{% url 'category' %}">Категорії</a>
+            <a href="{% url 'product' %}">Товари</a>
+            <a href="{% url 'stock_order' %}">Замовлення</a>
+            <a href="{% url 'order_item' %}">Позиції</a>
+            <a href="{% url 'shipment' %}">Відвантаження</a>
+            <form action="{% url 'logout' %}" method="post" class="inline-form">
+                {% csrf_token %}
+                <button type="submit" class="link-button">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </nav>
+</header>
